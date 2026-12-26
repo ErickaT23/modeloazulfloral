@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="es" class="lock">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elena &amp; Gabriel · Jardín Zafiro</title>
+<meta name="claude:search" content="Invitación digital de boda, modelo Jardín Zafiro: tarjeta marfil con flores en relieve dorado, rodeada de flores frescas sobre papel azul zafiro, en estilo art nouveau primaveral. Se abre tocando el sello de cera de un sobre azul lleno de flores y los botones de flor se abren y se cierran con el scroll. Trae cuenta regresiva, ceremonia, recepción, itinerario, dress code, playlist, galería, regalo, buenos deseos y confirmación. Modelo de demostración de Two Design.">
+<!-- Vista previa al compartir por WhatsApp/Facebook: al publicar, cambia img/og.jpg por la dirección completa -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Elena Fuentes &amp; Gabriel Herrera · Nos casamos">
+<meta property="og:description" content="Abre nuestra invitación y confírmanos si nos acompañas.">
+<meta property="og:image" content="img/og.jpg">
+<meta name="theme-color" content="#29448e">
+<link rel="icon" type="image/png" href="img/icono-192.png">
+<link rel="apple-touch-icon" href="img/icono-192.png">
+<link rel="preload" as="image" href="img/sobre.webp">
+<link rel="preload" as="image" href="img/portada.webp">
+<style>
+@font-face{font-family:"Cormorant Garamond";font-weight:500;src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Cormorant Garamond";font-weight:500;font-style:italic;src:url(fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Cinzel;font-weight:500;src:url(fonts/cinzel-latin-500-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"EB Garamond";font-weight:400;src:url(fonts/eb-garamond-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"EB Garamond";font-weight:500;src:url(fonts/eb-garamond-latin-500-normal.woff2) format("woff2");font-display:swap}
+/* Colores: --seda y --oro van sobre el papel zafiro; --zafiro y --oro2 van sobre las tarjetas */
+:root{color-scheme:light;--f-title:"Cormorant Garamond",Georgia,serif;--f-body:"EB Garamond",Georgia,serif;--f-serif:"Cormorant Garamond",Georgia,serif;--f-caps:Cinzel,Georgia,serif;--st:1;--sb:1;
+ --fondo:#29448e;--seda:#fbf6ea;--oro:#f1d692;--zafiro:#22377a;--oro2:#7a5416;--colw:min(100vw,480px);--ease:cubic-bezier(.22,.8,.24,1);
+ --foil:linear-gradient(110deg,#d9b469 0%,#f3dc9f 16%,#fff3cf 27%,#dfbd74 40%,#f5e0a8 54%,#cfa75b 66%,#f8e7ba 80%,#dcb96f 100%)}
+*{box-sizing:border-box;min-width:0}
+html{background:#1f3676}
+html.lock{overflow:hidden}
+body{margin:0;color:var(--seda);font:400 calc(16px * var(--sb))/1.5 var(--f-body);overflow-x:clip;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+main{width:var(--colw);margin:0 auto;position:relative;overflow:hidden;overflow:clip;background:var(--fondo) url(img/papel.webp) center top/620px auto}
+main *,#gate *{font-variant-numeric:lining-nums!important}
+p,h1,h2,h3{margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--oro);outline-offset:4px}
+
+/* ===== flores que se abren: cuatro etapas de la misma flor, fotografiadas ===== */
+.fl{position:absolute;display:block;width:var(--t,46px);aspect-ratio:1;translate:-50% -50%;rotate:var(--g,0deg);filter:drop-shadow(1.5px 3px 2.5px rgba(8,16,52,.42))}
+.fl b{position:absolute;inset:0;background:var(--f) 0 0/400% 100% no-repeat;opacity:0;will-change:opacity,transform}
+.fl[data-k="0"]{--f:url(img/flor-cosmos.webp)}.fl[data-k="1"]{--f:url(img/flor-ranunculo.webp)}.fl[data-k="2"]{--f:url(img/flor-azul.webp)}
+.fl b:nth-child(1){opacity:1}
+.fl b:nth-child(2){background-position:33.333% 0}.fl b:nth-child(3){background-position:66.667% 0}.fl b:nth-child(4){background-position:100% 0}
+
+/* flor que nace donde se toca el papel */
+.nace{position:absolute;z-index:30;pointer-events:none;animation:nace 4.6s ease both}
+@keyframes nace{0%{opacity:0;scale:.2}9%{opacity:1;scale:1}78%{opacity:1;scale:1}100%{opacity:0;scale:.94}}
+
+/* ===== comunes ===== */
+.s{position:relative;padding:46px 0;text-align:center}
+.s h2{padding:0 26px;font:500 calc(clamp(27px,7.7vw,33px) * var(--st))/1.14 var(--f-title);letter-spacing:.005em;color:var(--seda);text-wrap:balance}
+.it{font:italic 500 calc(18.5px * var(--sb))/1.36 var(--f-serif);text-wrap:balance}
+.s>.rv>.it{padding:0 40px}
+.cap{font:500 calc(11.5px * var(--sb))/1.5 var(--f-caps);letter-spacing:.2em;text-indent:.2em;text-transform:uppercase}
+/* filigrana dorada tipo hot stamping */
+.fi{display:block;width:150px;height:20px;margin:11px auto 0;background:var(--foil) 0 0/300% 100%;-webkit-mask:var(--fi) center/contain no-repeat;mask:var(--fi) center/contain no-repeat;animation:foil 9s ease-in-out infinite alternate;
+ --fi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 20' fill='none' stroke='%23000' stroke-width='1' stroke-linecap='round'%3E%3Cpath d='M69 10C58 2 46 3 37 9S17 16 9 11s1-9 5-5-1 7-4 6M81 10c11-8 23-7 32-1s20 7 28 2-1-9-5-5 1 7 4 6M56 5c-3 4-8 6-13 5M94 5c3 4 8 6 13 5'/%3E%3Cpath d='M75 5c2 2 2 3 5 5-3 2-3 3-5 5-2-2-2-3-5-5 3-2 3-3 5-5z' fill='%23000'/%3E%3C/svg%3E")}
+@keyframes foil{to{background-position:100% 0}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 22px;border:1px solid #d8b871;background:rgba(18,34,86,.24);color:var(--seda);font:500 calc(11.5px * var(--sb))/1.2 var(--f-caps);letter-spacing:.13em;text-transform:uppercase;text-decoration:none;cursor:pointer;border-radius:22px;box-shadow:inset 0 0 0 2.5px var(--bf,#29448e),inset 0 0 0 3.1px rgba(216,184,113,.5);transition:transform .3s,background .3s}
+.btn:active{transform:scale(.975)}
+.btn.ll{color:#22306a;border-color:#caa65a;background:linear-gradient(105deg,rgba(255,255,255,0) 42%,rgba(255,255,255,.75) 50%,rgba(255,255,255,0) 58%) 150% 0/260% 100% no-repeat,linear-gradient(#f7e6b4,#eed491);box-shadow:inset 0 0 0 2.5px #f4dfa6,inset 0 0 0 3.1px rgba(122,84,22,.45),0 5px 12px rgba(8,16,52,.3);animation:reflejo 7s ease-in-out 2s infinite}
+@keyframes reflejo{0%,60%{background-position:150% 0,0 0}90%,100%{background-position:-70% 0,0 0}}
+.btn svg{flex:none;width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+/* lámina: una pieza fotografiada; los textos van impresos dentro */
+.pz{position:relative;width:var(--w,100%);left:50%;translate:-50% 0;container-type:inline-size;pointer-events:none}
+.pz>img{display:block;width:100%;height:auto}
+.pz a,.pz button{pointer-events:auto}
+.pz .fl{filter:drop-shadow(1px 2px 1.5px rgba(70,54,24,.38))}
+.in{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--zafiro)}
+.in .cap{color:var(--oro2)}
+.nm{font:500 calc(19.5px * var(--sb))/1.22 var(--f-serif);color:var(--zafiro);text-wrap:balance}
+.sm{font-size:calc(15px * var(--sb));line-height:1.35;text-wrap:balance}
+/* separador */
+.sep{position:relative;display:block;width:236px;height:44px;margin:4px auto;color:#dcbd78}
+.sep svg{display:block;width:100%;height:100%;overflow:visible}
+.sep .fl{left:50%;top:50%;--t:38px}
+/* apariciones suaves */
+.nv{opacity:0}.nv.ya{opacity:1;animation:llega 1.4s var(--ease) var(--r,0ms) backwards}
+@keyframes llega{from{opacity:0;transform:translateY(18px)}}
+.fi.nv.ya{animation:abre 1.5s var(--ease) var(--r,0ms) backwards,foil 9s ease-in-out infinite alternate}
+@keyframes abre{from{opacity:0;clip-path:inset(0 50%)}to{clip-path:inset(0)}}
+#lluvia{position:fixed;inset:0;width:100%;height:100%;z-index:60;pointer-events:none}
+
+/* ===== sobre: la foto llena la pantalla; el sello y los textos van encima ===== */
+#gate{position:fixed;inset:0;z-index:50;display:flex;justify-content:center;background:#1f3676;transition:opacity 1s ease}
+#gate .frame{position:relative;width:var(--colw);height:100%;overflow:hidden;background:var(--fondo) url(img/papel.webp) center top/620px auto}
+.env{position:absolute;left:50%;top:50%;height:max(100%,calc(var(--colw)*1.7778));aspect-ratio:9/16;transform:translate(-50%,-50%);container-type:inline-size;text-align:center;}
+.env>img,.env>video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.env>video{opacity:0}
+#gate.play .env>video{opacity:1}
+#gate.play .env>img{visibility:hidden}
+.env .cap{font-size:calc(2.7cqw * var(--sb));color:var(--oro)}
+.env .pa{position:absolute;left:17%;right:17%;top:66.5%;animation:llega 1.4s var(--ease) .3s backwards}
+#gateName{display:block;margin-top:1.2cqw;font:500 calc(6.3cqw * var(--st))/1.16 var(--f-title);text-wrap:balance}
+.env .ta{position:absolute;left:17%;right:17%;top:82%;font:italic 500 calc(4.2cqw * var(--sb))/1.3 var(--f-serif);animation:llega 1.4s var(--ease) .7s backwards}
+#seal{position:absolute;left:38%;top:44.5%;width:24%;aspect-ratio:1;padding:0;border:0;background:none;cursor:pointer;border-radius:50%}
+#seal img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 .8cqw 1.2cqw rgba(8,16,52,.5));transition:transform .4s var(--ease)}
+/* el sello se prensa, se despega y desaparece antes de que se levante la solapa */
+#gate.open #seal{animation:despega .62s cubic-bezier(.4,0,.6,1) both;pointer-events:none}
+@keyframes despega{0%{transform:none}28%{transform:scale(.93)}100%{transform:scale(1.12) translateY(-5%);opacity:0}}
+#gate.open .pa,#gate.open .ta{opacity:0;animation:none;transition:opacity .45s}
+#gate.gone{opacity:0;pointer-events:none}
+#music{position:fixed;right:max(14px,calc(50vw - 226px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:70;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:var(--oro);cursor:pointer;display:none;place-items:center}
+#music::before{content:"";position:absolute;inset:4px;border-radius:50%;background:rgba(27,47,107,.92);box-shadow:0 0 0 .8px #d8b871,0 4px 9px rgba(8,16,52,.35)}
+#music.show{display:grid}
+#music svg{position:relative;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+#music .onn path{transform-box:fill-box;transform-origin:50% 50%;animation:baila 1s ease-in-out infinite alternate}#music .onn path:nth-child(2n){animation-duration:.75s;animation-delay:-.4s}
+@keyframes baila{from{transform:scaleY(.35)}}
+#music .onn,#music.on .off{display:none}#music.on .onn{display:block}
+.vid #music{display:none!important}
+
+/* ===== portada ===== */
+.hero{position:relative;min-height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+/* la foto se acomoda a la pantalla; el papel de arriba es el mismo fondo */
+.cu{position:relative;flex:none;width:clamp(100%,56.25svh,109%);aspect-ratio:1170/2080;container-type:inline-size}
+.cu>img{display:block;width:100%;height:100%;-webkit-mask:linear-gradient(#000 95%,#0000);mask:linear-gradient(#000 95%,#0000)}
+.cu::after{content:"";position:absolute;inset:0;background:linear-gradient(112deg,rgba(255,250,230,0) 44%,rgba(255,250,230,.6) 50%,rgba(255,250,230,0) 56%) 160% 0/300% 100% no-repeat;-webkit-mask:url(img/portada.webp) 0 0/100% 100%;mask:url(img/portada.webp) 0 0/100% 100%;opacity:0;pointer-events:none}
+.opened .cu::after{animation:pasa 3.4s ease-in-out .5s}
+@keyframes pasa{0%{opacity:1;background-position:160% 0}100%{opacity:1;background-position:-60% 0}}
+.cu .tx{position:absolute;left:25.6%;width:49.2%;top:32.5%;height:36%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#24397f}
+.cu p{font:500 calc(2.9cqw * var(--sb))/1.4 var(--f-caps);letter-spacing:.3em;text-indent:.3em;text-transform:uppercase;color:var(--oro2)}
+.cu p.fe{letter-spacing:.2em;text-indent:.2em}
+.cu h1{width:100%;margin:5.2cqw 0;padding:4.6cqw 0;font:500 calc(6.7cqw * var(--st) * var(--aj,1))/1.16 var(--f-title);background:linear-gradient(90deg,#0000,#a57c2e,#0000) center top/10cqw 1px no-repeat,linear-gradient(90deg,#0000,#a57c2e,#0000) center bottom/10cqw 1px no-repeat}
+.cu h1 span{display:block;white-space:nowrap}.cu h1 i{display:block;margin:.6cqw 0;font-size:.82em;line-height:1.25;color:var(--oro2)}
+.cu .tx>*{opacity:0;transform:translateY(7px);transition:opacity 1.6s var(--ease),transform 1.6s var(--ease)}
+.opened .cu .tx>*{opacity:1;transform:none}.opened .cu h1{transition-delay:.45s}.opened .cu .fe{transition-delay:.9s}
+
+/* ===== secciones ===== */
+#padres{padding-top:34px}
+#padres .pz{--w:114%;margin:-22px 0 -42px}
+#padres .in{left:25.5%;width:49.5%;top:24%;height:40%;gap:15px}
+#padres .cap{margin-bottom:3px;font-size:calc(10.5px * var(--sb));letter-spacing:.13em;text-indent:.13em}
+
+#cuenta .pz{--w:104%;margin:2px 0 14px}
+#cuenta .in{inset:26%;border-radius:50%}
+#cuenta .in .it{font-size:calc(19px * var(--sb));line-height:1.100}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);width:88%;margin:7px 0 9px}
+.cd b{display:block;font:500 calc(27px * var(--st))/1.05 var(--f-title);color:var(--zafiro)}
+.cd small{display:block;font:400 calc(12px * var(--sb))/1.1 var(--f-body);color:var(--oro2)}
+#cuenta .cap{font-size:calc(11.5px * var(--sb));letter-spacing:.12em;text-indent:.12em}
+#ramo{position:absolute;inset:0}
+#ramo .fl{--t:13.2cqw}
+
+.lug{padding:18px 0 10px}
+.lug .pz{--w:108%;margin:-14px 0 0}
+.lug .in{justify-content:flex-start}
+.lug .in h2{padding:0;font-size:calc(clamp(24px,6.8vw,29px) * var(--st));color:var(--zafiro)}
+.lug .in .cap{margin:4px 0 8px;font-size:calc(12.5px * var(--sb))}
+.lug .in .sm{margin-top:4px}
+#ceremonia .in{left:20.5%;width:58%;top:43.5%;height:28%}
+#recepcion .in{left:19%;width:59%;top:52.3%;height:29%}
+.lug .pz>img{-webkit-mask:linear-gradient(#000 91%,#0000 99%);mask:linear-gradient(#000 91%,#0000 99%)}
+.lug .row{flex-wrap:nowrap;gap:7px;margin-top:9px}
+.lug .btn{position:relative;min-height:31px;padding:0 13px;font-size:calc(10.5px * var(--sb));letter-spacing:.1em;color:var(--zafiro);background:none;border-color:#b48a3c;--bf:#f2ebdc;box-shadow:inset 0 0 0 2px var(--bf),inset 0 0 0 2.5px rgba(180,138,60,.5)}
+.lug .btn::after{content:"";position:absolute;inset:-8px -3px}
+
+.tlw{position:relative;margin:28px 0 0}
+.tlw .vr{position:absolute;left:50%;top:0;bottom:0;width:1.3px;margin-left:-.65px;background:linear-gradient(#f3dc9f,#cfa75b,#f5e0a8,#cfa75b);transform-origin:50% 0;transform:scaleY(var(--y,0))}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:134px}
+.tl li>img{display:block;width:min(150px,38vw);height:auto;margin:0 auto}
+.tl li>div{padding:0 14px 0 30px;text-align:left}
+.tl li:nth-child(even)>img{order:2}.tl li:nth-child(even)>div{padding:0 30px 0 14px;text-align:right}
+.tl li>.fl{left:50%;top:50%;--t:42px}
+.tl time{display:block;font:500 calc(12.5px * var(--sb))/1.3 var(--f-caps);letter-spacing:.1em;color:var(--oro)}
+.tl b.ti{display:block;margin:2px 0 1px;font:500 calc(21.5px * var(--st))/1.12 var(--f-title)}
+.tl .dt{display:block;font-size:calc(15.5px * var(--sb));line-height:1.250}
+
+.dress .pz{--w:100%;margin:12px 0 4px}
+.dress .cap{margin-top:12px;color:var(--oro);font-size:calc(13px * var(--sb))}
+.pal{display:flex;justify-content:center;gap:4px;margin:14px 14px 20px}
+.pal a{flex:0 1 74px;color:var(--seda);text-decoration:none;font-size:calc(14px * var(--sb));line-height:1.150}
+.pal i{display:block;width:34px;height:34px;margin:0 auto 7px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2.5px var(--fondo),0 0 0 3.5px #d8b871,0 4px 7px rgba(8,16,52,.45)}
+.eq{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 24px;margin-bottom:18px}
+.eq h3{font:500 calc(22px * var(--st))/1.2 var(--f-title)}.eq p{margin:1px 0 11px}
+
+.play .pz{--w:112%;margin:-34px 0 -30px}
+.play .in{left:25%;width:34%;top:33%;height:34.5%;gap:5px}
+.play .in h2{padding:0;font-size:calc(clamp(24px,7cqw,31px) * var(--st));color:var(--zafiro)}
+.play .in .it{font-size:calc(17px * var(--sb));line-height:1.200}
+
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:20px 16px;padding:0 24px 30px;margin-top:26px}
+.gal button{position:relative;display:block;padding:7px;border:0;cursor:pointer;border-radius:50vw 50vw 3px 3px;background:url(img/marfil.webp) 0 0/300px;box-shadow:0 0 0 .8px #c9a55b,inset 0 0 0 3px #f4eee0,inset 0 0 0 3.8px #c39a4a,3px 8px 14px rgba(8,16,52,.45)}
+.gal button:nth-child(even){transform:translateY(30px)}
+.gal img{display:block;width:100%;height:auto;aspect-ratio:3/4.3;object-fit:cover;border-radius:50vw 50vw 1px 1px}
+.gal .fl{--t:52px;pointer-events:none}
+.luz{position:fixed;inset:0;z-index:95;display:grid;place-items:center;background:rgba(16,28,70,.95);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s;touch-action:pan-y}
+.luz.show{opacity:1;visibility:visible;transition:opacity .35s}
+.luz img{max-width:min(90vw,540px);max-height:78svh;border:7px solid #f6f0e2;object-fit:contain}
+.luz button{position:absolute;width:52px;height:52px;border:0;background:none;color:var(--seda);font:400 34px/1 var(--f-serif);cursor:pointer}
+.luz .x{top:8px;right:8px}.luz .a{bottom:calc(5svh - 14px);left:calc(50% - 70px)}.luz .s2{bottom:calc(5svh - 14px);right:calc(50% - 70px)}
+
+.gifts .pz{--w:104%;margin:-8px 0 -10px}
+.gifts .it{margin-bottom:18px}
+.gifts .sm{margin-top:13px;padding:0 40px}
+
+.wall{position:relative;height:var(--wh,220px);margin:24px 34px 0;touch-action:pan-y;cursor:grab}
+.wish{position:absolute;inset:0 0 auto;filter:drop-shadow(2px 7px 9px rgba(8,16,52,.42));transition:transform .8s var(--ease),opacity .6s}
+.nota{position:relative;display:flex;flex-direction:column;justify-content:center;gap:12px;min-height:186px;padding:30px 30px 26px;color:var(--zafiro);background:url(img/marfil.webp) 0 0/300px;-webkit-mask:var(--cc);mask:var(--cc);--e:15px;
+ --cc:radial-gradient(circle var(--e) at 0 0,#0000 97%,#000) 0 0/51% 51% no-repeat,radial-gradient(circle var(--e) at 100% 0,#0000 97%,#000) 100% 0/51% 51% no-repeat,radial-gradient(circle var(--e) at 0 100%,#0000 97%,#000) 0 100%/51% 51% no-repeat,radial-gradient(circle var(--e) at 100% 100%,#0000 97%,#000) 100% 100%/51% 51% no-repeat}
+.nota::before{content:"";position:absolute;inset:6px;border:14px solid transparent;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' fill='none' stroke='%23b48a3c'%3E%3Cpath d='M14 .8h62a13 13 0 0 0 13.2 13.2v62A13 13 0 0 0 76 89.200H14A13 13 0 0 0 .8 76V14A13 13 0 0 0 14 .8z'/%3E%3Cpath d='M17 4h56a13 13 0 0 0 13 13v56a13 13 0 0 0-13 13H17A13 13 0 0 0 4 73V17A13 13 0 0 0 17 4z' stroke-width='.6' opacity='.7'/%3E%3C/svg%3E") 18/18px;pointer-events:none}
+.nota p{font:italic 500 calc(19px * var(--sb))/1.28 var(--f-serif);overflow-wrap:anywhere;text-wrap:balance}
+.nota .cap{color:var(--oro2);font-size:calc(11.5px * var(--sb));letter-spacing:.12em;text-indent:.12em;overflow-wrap:anywhere}
+.wish>.fl{--t:54px;left:calc(100% - 8px);top:calc(100% - 14px)}
+.dnav{display:flex;align-items:center;justify-content:center;gap:10px;margin:8px 0 12px}
+.dnav button{width:44px;height:44px;border:0;background:none;color:var(--oro);font:400 27px/1 var(--f-serif);cursor:pointer}
+.dots{display:flex;gap:7px}.dots i{width:5px;height:5px;border-radius:50%;background:#7d92cc}.dots i.on{background:var(--oro)}
+
+.rsvp .pz{--w:118%;margin:-30px 0 -34px}
+.rsvp .in{left:26.5%;width:47.5%;top:23%;height:62%}
+#gName{margin:5px 0 3px;font:500 calc(24px * var(--st))/1.12 var(--f-title);text-wrap:balance;overflow-wrap:anywhere}
+.yn{display:grid;gap:10px;width:100%;max-width:196px;margin:18px 0 13px}
+.yn .btn{padding:0 8px;letter-spacing:.09em}
+.yn .btn:not(.ll){color:var(--zafiro);background:none;border-color:#b48a3c;--bf:#f3ecdd}
+.lim{text-wrap:balance;font-size:calc(14.5px * var(--sb));line-height:1.280}
+.status{display:none;margin-top:12px;font:italic 500 calc(18.5px * var(--sb))/1.26 var(--f-serif)}
+.answered .yn,.answered .lim{text-wrap:balance;display:none}.answered .status{display:block}
+.sel{display:none;width:92px;margin:14px auto 0}
+.sel img{display:block;width:100%;height:auto;filter:drop-shadow(1px 4px 4px rgba(40,30,10,.4))}
+.fue .sel{display:block;animation:prensa .8s cubic-bezier(.3,.7,.3,1) .5s backwards}
+@keyframes prensa{0%{opacity:0;scale:1.600}55%{opacity:1;scale:.94}75%{scale:1.025}100%{scale:1}}
+.rsvp .pz>.fl{--t:13cqw}
+
+.modal{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:20px;background:rgba(14,26,68,.72);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s;color:var(--zafiro);text-align:center}
+.modal.show{opacity:1;visibility:visible;transition:opacity .35s}
+.sheet{position:relative;width:min(88vw,360px);max-height:86svh;overflow:auto;padding:34px 24px 24px;background:url(img/marfil.webp) 0 0/300px;box-shadow:inset 0 0 0 6px #f3ecdd,inset 0 0 0 7px #b48a3c,0 20px 40px rgba(6,12,40,.5);transform:translateY(18px);transition:transform .5s var(--ease)}
+.modal.show .sheet{transform:none}
+.sheet .x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:none;color:var(--oro2);font:400 27px/1 var(--f-serif);cursor:pointer}
+.sheet h2{margin-bottom:10px;font:500 calc(26px * var(--st))/1.15 var(--f-title)}
+.sheet p{margin:0 0 14px}
+.sheet .gname{font:500 calc(20px * var(--sb))/1.2 var(--f-serif)}
+.sheet dl{margin:0 0 18px;text-align:left}
+.sheet dt{padding-top:8px;font-size:calc(14px * var(--sb));color:var(--oro2)}
+.sheet dd{margin:0;padding-bottom:7px;border-bottom:1px solid #dccba0;font:500 calc(18.5px * var(--sb))/1.3 var(--f-serif)}
+.sheet form{display:grid;gap:14px;text-align:left}
+.sheet input,.sheet textarea{width:100%;margin-top:5px;padding:10px 12px;font:400 16px/1.4 var(--f-body);color:var(--zafiro);background:#fffdf7;border:1px solid #b48a3c;border-radius:3px}
+.sheet .btn{width:100%;--bf:#f3ecdd}.sheet .btn:not(.ll){color:var(--zafiro);background:none;border-color:#b48a3c}
+.sheet :focus-visible{outline-color:var(--zafiro);outline-offset:1px}
+
+footer{position:relative;display:flex;flex-direction:column;align-items:center;gap:11px;padding:26px 18px 0;text-align:center}
+footer .lg img{display:block;height:31px;width:auto}
+.like{font:italic 500 calc(19px * var(--sb))/1.3 var(--f-serif)}
+.soc{display:flex;gap:6px}.soc a{width:44px;height:44px;display:grid;place-items:center;color:var(--seda)}.soc svg{width:18px;height:18px}
+.prad{display:block;width:124%;max-width:none;height:auto;margin:-34px 0 0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.nv{opacity:1!important}.nace{display:none}.tlw .vr{transform:none}}
+</style>
+</head>
+<body>
+
+<!-- ===== Sobre ===== -->
+<div id="gate"><div class="frame"><div class="env">
+ <img src="img/sobre.webp" alt="" width="1080" height="1920">
+ <video id="film" src="img/apertura.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
+ <button id="seal" aria-label="Abrir la invitación"><img src="img/cera.webp" alt="" width="360" height="354"></button>
+ <div class="pa"><p class="cap">Con cariño para</p><b id="gateName">Familia Pérez Morales</b></div>
+ <p class="ta">toca el sello para abrir</p>
+</div></div></div>
+<button id="music" aria-label="Reproducir o pausar la música" aria-pressed="false"><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 17.600V6.4l9.600-2v11.200"/><ellipse cx="6.700" cy="17.700" rx="2.500" ry="2.100"/><ellipse cx="16.300" cy="15.700" rx="2.500" ry="2.100"/></svg><svg class="onn" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5"/><path d="M8 6.5v11"/><path d="M12 4v16"/><path d="M16 7v10"/><path d="M20 9.5v5"/></svg></button>
+
+<main>
+<!-- ===== Portada ===== -->
+<header class="hero" id="inicio"><div class="cu">
+ <img src="img/portada.webp" alt="Tarjeta marfil en arco con flores en relieve dorado, rodeada de flores frescas sobre papel azul zafiro" width="1170" height="2080">
+ <div class="tx"><p>Nos casamos</p><h1><span>Elena Fuentes</span><i>&amp;</i><span>Gabriel Herrera</span></h1><p class="fe" id="feP">24 · 04 · 2027</p></div>
+</div></header>
+
+<!-- ===== Bendición de los padres ===== -->
+<section class="s" id="padres"><div class="rv">
+ <h2>Con la bendición de Dios y de nuestros padres</h2><i class="fi" aria-hidden="true"></i>
+ <div class="pz"><img src="img/padres.webp" alt="" width="1000" height="1250" loading="lazy">
+  <div class="in"><div><p class="cap">Padres de la novia</p><p class="nm">Rodrigo Fuentes Aldana</p><p class="nm">Silvia Marroquín de Fuentes</p></div><div><p class="cap">Padres del novio</p><p class="nm">Ernesto Herrera Paz</p><p class="nm">Lucrecia Batres de Herrera</p></div></div></div>
+</div></section>
+
+<!-- ===== Fecha y cuenta regresiva: los botones se abren y se cierran con el scroll ===== -->
+<section class="s" id="cuenta"><div class="rv">
+ <h2 id="cdT">Reserva la fecha</h2><i class="fi" aria-hidden="true"></i>
+ <div class="pz"><img src="img/medallon.webp" alt="" width="900" height="900" loading="lazy">
+  <div class="in" id="disco"><p class="it" id="cdF">Faltan</p>
+   <div class="cd" id="tab" role="timer" aria-label="Cuenta regresiva para la boda"><div><b id="cdD">0</b><small>días</small></div><div><b id="cdH">0</b><small>horas</small></div><div><b id="cdM">0</b><small>min</small></div><div><b id="cdS">0</b><small>seg</small></div></div>
+   <p class="cap" id="feC">24 · 04 · 2027</p><p class="it" id="cdWhen" hidden></p></div>
+  <div id="ramo" aria-hidden="true"></div></div>
+ <a class="btn cal" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5" width="17" height="15" rx="1.500"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Agregar al calendario</a>
+</div></section>
+
+<!-- ===== Ceremonia y recepción ===== -->
+<section class="s lug" id="ceremonia"><div class="rv">
+ <div class="pz"><img src="img/ceremonia.webp" alt="Iglesia colonial en relieve sobre papel marfil, con flores frescas" width="980" height="1470" loading="lazy">
+  <div class="in"><h2>Ceremonia</h2><p class="cap">4:00 p.m.</p><p class="nm">San Francisco el Grande</p><p class="sm">7.ª Calle Oriente y 1.ª Avenida Sur, Antigua Guatemala</p><div class="row"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Iglesia%20San%20Francisco%20el%20Grande%20Antigua%20Guatemala" target="_blank" rel="noopener">Maps</a><a class="btn" href="https://waze.com/ul?q=Iglesia%20San%20Francisco%20el%20Grande%20Antigua%20Guatemala&navigate=yes" target="_blank" rel="noopener">Waze</a></div></div></div>
+</div></section>
+<section class="s lug" id="recepcion"><div class="rv">
+ <div class="pz"><img src="img/recepcion.webp" alt="Corredor con arcos, fuente y mesa larga en relieve sobre papel marfil, con flores frescas" width="980" height="1470" loading="lazy">
+  <div class="in"><h2>Recepción</h2><p class="cap">5:30 p.m.</p><p class="nm">Finca Los Azahares</p><p class="sm">San Juan del Obispo, a 10 minutos de Antigua</p><div class="row"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=San%20Juan%20del%20Obispo%20Antigua%20Guatemala" target="_blank" rel="noopener">Maps</a><a class="btn" href="https://waze.com/ul?q=San%20Juan%20del%20Obispo%20Antigua%20Guatemala&navigate=yes" target="_blank" rel="noopener">Waze</a></div></div></div>
+</div></section>
+
+<!-- ===== Itinerario ===== -->
+<section class="s" id="itinerario"><div class="rv">
+ <h2>Itinerario</h2><i class="fi" aria-hidden="true"></i>
+ <div class="tlw" id="tlw"><span class="vr" aria-hidden="true"></span><ol class="tl" id="tl"></ol></div>
+</div></section>
+
+<!-- ===== Dress code ===== -->
+<section class="dress s"><div class="rv">
+ <h2>Dress code</h2><p class="cap">Formal</p>
+ <div class="pz"><img src="img/vestimenta.webp" alt="Vestido largo azul polvo, vestido amarillo mantequilla y traje arena en ganchos dorados" width="980" height="989" loading="lazy"></div>
+ <div class="pal" aria-label="Colores sugeridos"><a href="https://www.pinterest.com/search/pins/?q=vestido%20largo%20azul%20polvo%20invitada%20boda" target="_blank" rel="noopener" style="--c:#a9c4dc"><i></i>Azul polvo</a><a href="https://www.pinterest.com/search/pins/?q=vestido%20largo%20amarillo%20mantequilla%20invitada%20boda" target="_blank" rel="noopener" style="--c:#efd88f"><i></i>Mantequilla</a><a href="https://www.pinterest.com/search/pins/?q=vestido%20largo%20lavanda%20invitada%20boda" target="_blank" rel="noopener" style="--c:#b9b0da"><i></i>Lavanda</a><a href="https://www.pinterest.com/search/pins/?q=vestido%20largo%20verde%20salvia%20invitada%20boda" target="_blank" rel="noopener" style="--c:#a4b08f"><i></i>Salvia</a><a href="https://www.pinterest.com/search/pins/?q=traje%20arena%20invitado%20boda" target="_blank" rel="noopener" style="--c:#c2ae93"><i></i>Arena</a></div>
+ <div class="eq"><div><h3>Ellas</h3><p class="sm">Vestido largo</p><a class="btn" href="https://www.pinterest.com/search/pins/?q=vestido%20largo%20invitada%20boda%20jardin" target="_blank" rel="noopener">Ver ideas</a></div><div><h3>Ellos</h3><p class="sm">Traje y corbata</p><a class="btn" href="https://www.pinterest.com/search/pins/?q=traje%20lino%20invitado%20boda%20jardin" target="_blank" rel="noopener">Ver ideas</a></div></div>
+ <p class="sm">El blanco está reservado para la novia.</p>
+</div></section>
+
+<!-- ===== Playlist: el título va impreso en la funda ===== -->
+<section class="play s" id="playlist"><div class="rv">
+ <div class="pz"><img src="img/vinilo.webp" alt="Disco de vinilo en una funda marfil con flores en relieve dorado" width="1000" height="1000" loading="lazy">
+  <div class="in"><h2>Playlist</h2><p class="it">¿Qué canción no puede faltar?</p></div></div>
+ <a class="btn" href="https://open.spotify.com/playlist/37i9dQZF1DX7rOY2tZUw1k" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 17.600V6.4l9.600-2v11.200"/><ellipse cx="6.700" cy="17.700" rx="2.500" ry="2.100"/><ellipse cx="16.300" cy="15.700" rx="2.500" ry="2.100"/></svg>Sugerir canción</a>
+</div></section>
+
+<!-- ===== Galería ===== -->
+<section class="s" id="galeria"><div class="rv">
+ <h2>Galería</h2><i class="fi" aria-hidden="true"></i>
+ <div class="gal" id="gal"><button type="button" aria-label="Ver foto 1"><img src="img/galeria-1.webp" alt="Los novios frente a frente entre flores blancas y azules" width="720" height="962" loading="lazy"></button><button type="button" aria-label="Ver foto 2"><img src="img/galeria-2.webp" alt="Los novios caminan de la mano por un sendero de flores" width="720" height="962" loading="lazy"></button><button type="button" aria-label="Ver foto 3"><img src="img/galeria-3.webp" alt="Los novios sentados en las gradas de una casa colonial" width="720" height="962" loading="lazy"></button><button type="button" aria-label="Ver foto 4"><img src="img/galeria-4.webp" alt="Las manos de los novios con un ramo y el anillo de compromiso" width="720" height="962" loading="lazy"></button><button type="button" aria-label="Ver foto 5"><img src="img/galeria-5.webp" alt="Él la levanta en un campo de flores frente a un volcán" width="720" height="962" loading="lazy"></button><button type="button" aria-label="Ver foto 6"><img src="img/galeria-6.webp" alt="Los novios a punto de besarse bajo un arco de flores" width="720" height="962" loading="lazy"></button></div>
+</div></section>
+
+<!-- ===== Regalo ===== -->
+<section class="gifts s"><div class="rv">
+ <h2>Regalo</h2>
+ <div class="pz"><img src="img/sobres.webp" alt="Sobres marfil con filo dorado y sello de cera azul, con flores frescas" width="1040" height="848" loading="lazy"></div>
+ <p class="it">Tu compañía es nuestro mejor regalo. Si quieres darnos algo más, habrá lluvia de sobres.</p>
+ <button class="btn ll" id="openBank">Ver datos bancarios</button>
+</div></section>
+
+<!-- ===== Buenos deseos ===== -->
+<section class="wishes s" id="deseos"><div class="rv">
+ <h2>Buenos deseos</h2><i class="fi" aria-hidden="true"></i>
+ <div class="wall" id="wall"></div>
+ <div class="dnav"><button id="wPrev" aria-label="Deseo anterior">‹</button><div class="dots" id="dots"></div><button id="wNext" aria-label="Deseo siguiente">›</button></div>
+ <button class="btn" id="openWish">Enviar mis deseos</button>
+</div></section>
+
+<!-- ===== Confirmación ===== -->
+<section class="rsvp s" id="rsvp"><div class="rv">
+ <h2>Confirmación</h2><i class="fi" aria-hidden="true"></i>
+ <div class="pz" id="pas"><img src="img/tarjeta.webp" alt="" width="980" height="1306" loading="lazy">
+  <div class="in"><p class="cap">Reservado para</p><div id="gName">Familia Pérez Morales</div><p class="sm"><span id="gPass">4</span> <span id="gWord">lugares reservados</span></p>
+   <div class="yn"><button class="btn ll" data-a="si">Sí, ahí estaré</button><button class="btn" data-a="no">No podré ir</button></div>
+   <p class="lim">Confirma antes del <span id="feL">24 de marzo de 2027</span></p>
+   <div class="status" role="status"><p id="stTxt"></p></div><div class="sel" aria-hidden="true"><img src="img/cera.webp" alt="" width="360" height="354"></div></div></div>
+</div></section>
+
+<footer>
+ <a class="lg" href="https://www.instagram.com/thetwodesign/" target="_blank" rel="noopener" aria-label="Two Design"><img src="img/logo-two-design.png" alt="Two Design" width="188" height="92"></a>
+ <p class="like">¿Te gustó esta invitación? Haz la tuya</p>
+ <a class="btn wa" href="https://wa.me/50236011737?text=Hola%21%20Vi%20una%20invitaci%C3%B3n%20de%20Two%20Design%20y%20quiero%20una%20para%20mi%20evento%20%28modelo%20Jard%C3%ADn%20Zafiro%29" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+ <nav class="soc" aria-label="Redes de Two Design">
+  <a href="https://www.tiktok.com/@thetwodesign" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.2 3c.3 2.1 1.6 3.5 3.8 3.7v2.9c-1.4 0-2.7-.4-3.8-1.1v6.2A5.4 5.4 0 1 1 10.8 9.4v3a2.5 2.5 0 1 0 2.4 2.5V3z"/></svg></a>
+  <a href="https://www.instagram.com/thetwodesign/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg></a>
+  <a href="https://www.facebook.com/thetwodesign" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21z"/></svg></a>
+  <a href="https://www.thetwodesign.com" target="_blank" rel="noopener" aria-label="Sitio web de Two Design"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z"/></svg></a>
+ </nav>
+ <img class="prad" src="img/pradera.webp" alt="" width="1200" height="651" loading="lazy">
+</footer>
+<div class="luz" id="luz" role="dialog" aria-modal="true" aria-label="Foto" aria-hidden="true"><img alt=""><button class="x" aria-label="Cerrar">×</button><button class="a" aria-label="Foto anterior">‹</button><button class="s2" aria-label="Foto siguiente">›</button></div>
+<div class="modal" id="mdl" aria-hidden="true"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mdlT"><button class="x" id="mdlX" aria-label="Cerrar">×</button><div id="mdlB"></div></div></div>
+</main>
+
+<script src="firebase-config.js"></script>
+<script type="module" src="firebase-db.js"></script>
+<script src="modelo.js"></script>
+<script src="contenido.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const root=document.documentElement;
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const VIDEO=/[?&]video=1/.test(location.search)||location.hash==='#video';
+if(VIDEO)root.classList.add('vid');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* Flor de cuatro etapas: 0 cosmos, 1 ranúnculo, 2 espuela de caballero */
+const flor=(k,x,y,o={})=>`<i class="fl${o.ab?' ab':''}${o.c?' '+o.c:''}" data-k="${k}" aria-hidden="true" style="left:${x};top:${y};--g:${o.g||0}deg${o.t?';--t:'+o.t:''}"><b></b><b></b><b></b><b></b></i>`;
+
+/* Fechas: la portada, el medallón y la fecha límite salen del admin */
+const MESL=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+function fechas(){const d=T2D.datos(),[a,m,x]=String(d.fecha).slice(0,10).split('-'),l=String(d.fechaLimite||'').slice(0,10).split('-').map(Number);
+ $('#feP').textContent=$('#feC').textContent=`${x} · ${m} · ${a}`;if(l[2])$('#feL').textContent=`${l[2]} de ${MESL[l[1]-1]} de ${l[0]}`}
+fechas();T2D.on(fechas);
+
+/* Nombres largos: la letra se achica hasta caber en la tarjeta */
+function cabe(){const h=$('.cu h1');h.style.setProperty('--aj',1);const l=h.clientWidth,a=Math.max(...[...h.querySelectorAll('span')].map(s=>s.scrollWidth));if(a>l)h.style.setProperty('--aj',(l/a*.98).toFixed(3))}
+cabe();T2D.on(()=>setTimeout(cabe));addEventListener('resize',cabe);document.fonts&&document.fonts.ready.then(cabe);
+
+ /* Música de fondo: se inicia después de que el usuario abre la invitación. */
+ const Music=(()=>{const audio=new Audio('cancion.mp3');let on=false;audio.loop=true;audio.preload='auto';audio.volume=.5;
+  return{play(){on=true;audio.play().catch(()=>{on=false});return on},
+   stop(){audio.pause();on=false},get on(){return on}}})();
+const mb=$('#music');
+mb.addEventListener('click',()=>{Music.on?Music.stop():Music.play();mb.classList.toggle('on',Music.on)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&Music.on){Music.stop();mb.classList.remove('on')}});
+new MutationObserver(()=>mb.setAttribute('aria-pressed',mb.classList.contains('on'))).observe(mb,{attributeFilter:['class']});
+
+/* Lluvia de pétalos reales y hojuelas de oro: al abrir, al florecer el medallón y al confirmar */
+const lluvia=(()=>{let cv,cx,H=[],t0,vivo=false;const im=new Image();im.src='img/petalos.webp';
+ function paso(t){const dt=Math.min(.05,(t-t0)/1000);t0=t;const w=innerWidth,h=innerHeight;cx.clearRect(0,0,w,h);H=H.filter(f=>f.y<h+40);
+  H.forEach(f=>{f.e-=dt;if(f.e>0)return;f.v+=dt;f.y+=f.vy*dt;const x=f.x+Math.sin(f.v*f.fr+f.a)*f.am,gi=Math.cos(f.v*f.gi+f.a),al=Math.min(1,f.v*1.5)*Math.min(1,Math.max(0,(h-f.y)/(h*.25)));
+   cx.save();cx.translate(x,f.y);cx.rotate(f.a+f.v*f.ro);cx.globalAlpha=al;
+   if(f.p){cx.scale(1,.25+.75*Math.abs(gi));cx.shadowColor='rgba(8,16,52,.35)';cx.shadowBlur=5;cx.shadowOffsetY=4;if(im.complete&&im.naturalWidth)cx.drawImage(im,f.q*120,0,120,120,-f.r/2,-f.r/2,f.r,f.r)}
+   else{cx.scale(1,gi);cx.fillStyle=Math.abs(gi)>.6?'#fbe9b8':'#cfa75b';cx.beginPath();cx.moveTo(-f.r,0);cx.lineTo(0,-f.r*.7);cx.lineTo(f.r,.2*f.r);cx.lineTo(.1*f.r,f.r*.8);cx.fill()}
+   cx.restore()});
+  if(H.length)requestAnimationFrame(paso);else{vivo=false;cv.remove();cv=null}}
+ return n=>{if(reduce)return;const w=innerWidth,h=innerHeight,an=Math.min(w,480),x0=(w-an)/2;
+  if(!cv){cv=document.createElement('canvas');cv.id='lluvia';cv.setAttribute('aria-hidden','true');document.body.append(cv);const d=Math.min(2,devicePixelRatio||1);cv.width=w*d;cv.height=h*d;cx=cv.getContext('2d');cx.scale(d,d)}
+  for(let i=0;i<n;i++){const p=i%3!==2;H.push({p,q:Math.random()*3|0,r:p?15+Math.random()*13:1.300+Math.random()*2,x:x0+Math.random()*an,y:-30,vy:h*(p?.1+Math.random()*.07:.09+Math.random()*.1),v:0,e:Math.random()*3.4,a:Math.random()*6.3,am:p?18+Math.random()*30:12,fr:.6+Math.random()*.7,gi:.9+Math.random()*1.5,ro:(Math.random()-.5)*1.300})}
+  if(!vivo){vivo=true;t0=performance.now();requestAnimationFrame(paso)}}})();
+
+/* Apertura: el sello se despega, corre el video del sobre y su última imagen es la portada.
+   Casi al final, el video se acomoda al tamaño que tiene la portada en esta pantalla. Si el video no corre, el sobre se funde con la portada. */
+const gate=$('#gate'),film=$('#film');let fin=false,ajusta=false;
+function encaja(){if(ajusta)return;ajusta=true;const e=$('.env'),k=$('.cu').offsetWidth/e.offsetWidth;
+ const m=v=>`linear-gradient(90deg,rgba(0,0,0,${v}),#000 7%,#000 93%,rgba(0,0,0,${v})),linear-gradient(rgba(0,0,0,${v}),#000 5%,#000 95%,rgba(0,0,0,${v}))`;
+ if(k<.995){e.style.webkitMaskImage=e.style.maskImage=m(0);e.style.webkitMaskComposite='source-in';e.style.maskComposite='intersect'}
+ e.animate([{transform:'translate(-50%,-50%)'},{transform:`translate(-50%,-50%) scale(${k})`}],{duration:900,easing:'cubic-bezier(.45,0,.2,1)',fill:'forwards'})}
+function termina(){if(fin)return;fin=true;root.classList.add('opened');root.classList.remove('lock');gate.classList.add('gone');setTimeout(()=>lluvia(18),700);setTimeout(()=>gate.remove(),1200)}
+$('#seal').addEventListener('click',()=>{if(gate.classList.contains('open'))return;gate.classList.add('open');
+ if(!VIDEO||navigator.userActivation?.isActive){if(Music.play())mb.classList.add('on')}mb.classList.add('show');
+ if(reduce){termina();return}
+ setTimeout(()=>{const p=film.play();film.addEventListener('playing',()=>gate.classList.add('play'),{once:true});
+  film.addEventListener('timeupdate',()=>{if(film.duration-film.currentTime<.75)encaja()});
+  film.addEventListener('ended',()=>{encaja();setTimeout(termina,250)},{once:true});film.addEventListener('error',termina,{once:true});if(p)p.catch(termina);
+  setTimeout(termina,8000)},430)});
+if(VIDEO)setTimeout(()=>$('#seal').click(),2000);
+if(/[?&]preview=1/.test(location.search))setTimeout(termina,300);
+const KEY='t2d-jardin-zafiro';
+const store={get(k){try{return JSON.parse(localStorage.getItem(KEY+k))}catch(e){return null}},set(k,v){try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){}}};
+
+/* Medallón: doce botones alrededor de la cuenta regresiva */
+$('#ramo').innerHTML=Array.from({length:12},(_,i)=>{const a=i/12*6.2832-1.5708,r=33.4;return flor([0,2,1,2][i%4],(50+r*Math.cos(a)).toFixed(2)+'%',(50+r*Math.sin(a)).toFixed(2)+'%',{g:i*53})}).join('');
+
+/* Las flores siguen el scroll: suben cerradas, se abren al llegar a media pantalla y se vuelven a cerrar al salir por arriba.
+   Si se sube de regreso, hacen lo mismo al revés. */
+const pinta=(f,p)=>{const t=p*3,c=v=>v<0?0:v>1?1:v;[...f.children].forEach((b,k)=>{const n=k?c(t-k+1):1,q=k<3?c((t-k-.55)/.45):0;b.style.opacity=(Math.min(1,n*1.6)*(1-q)).toFixed(3);b.style.transform=`rotate(${((p-1)*46).toFixed(1)}deg) scale(${(k?.66+.34*n:1+.12*c(t)).toFixed(3)})`})};
+const meta=y=>{const h=innerHeight,u=y/h,s=v=>{v=v<0?0:v>1?1:v;return v*v*(3-2*v)};return s((.93-u)/.3)*s((u-.05)/.2)};
+let mov=false;
+function jardin(){let sigue=false;$$('.fl').forEach(f=>{if(f.closest('.nace'))return;const b=f.getBoundingClientRect();if(f._p!==undefined&&(b.bottom<-60||b.top>innerHeight+60)){if(f._p){f._p=0;pinta(f,0)}return}
+  const m=reduce?1:meta(b.top+b.height/2);let p=f._p??0;p+=(m-p)*(reduce?1:.16);if(Math.abs(m-p)<.004)p=m;else sigue=true;if(p!==f._p){f._p=p;pinta(f,p)}});
+ if(sigue)requestAnimationFrame(jardin);else mov=false}
+const riega=()=>{if(!mov){mov=true;requestAnimationFrame(jardin)}};
+addEventListener('scroll',riega,{passive:true});addEventListener('resize',riega);
+
+/* Donde se toca el papel, nace una flor */
+let nac=0;$('main').addEventListener('click',e=>{if(reduce||e.target.closest('a,button,input,textarea,.modal,.luz,.wall')||nac>9)return;nac++;
+ const m=$('main'),b=m.getBoundingClientRect(),d=document.createElement('div');d.className='nace';d.style.cssText=`left:${e.clientX-b.left}px;top:${e.clientY-b.top}px`;d.innerHTML=flor(Math.random()*3|0,0,0,{g:Math.random()*360|0,t:(44+Math.random()*26|0)+'px'});m.append(d);
+ {const t0=performance.now();(function p(t){const v=Math.min(1,Math.max(0,(t-t0)/1300));pinta(d.firstChild,1-(1-v)**2);if(v<1)requestAnimationFrame(p)})(t0)}setTimeout(()=>{d.remove();nac--},4600)});
+
+/* Flores en las fotos y en la tarjeta de confirmación */
+$$('#gal button').forEach((b,i)=>{if(i===0||i===3||i===4)b.insertAdjacentHTML('beforeend',flor([0,,,1,2][i],i===3?'96%':'4%','97%',{g:i*40}))});
+$('#pas').insertAdjacentHTML('beforeend',[[15,80,0],[23,87.5,1],[13.5,71,2],[33,91,2],[85,79,2],[77,87.5,0],[86.5,70,1],[67.5,91,0]].map(([x,y,k],i)=>flor(k,x+'%',y+'%',{g:i*67})).join(''));
+
+/* Apariciones: cada pieza llega por su cuenta */
+const ip=new IntersectionObserver(es=>{let n=0;es.forEach(e=>{if(!e.isIntersecting)return;e.target.style.setProperty('--r',n++*110+'ms');e.target.classList.add('ya');ip.unobserve(e.target);})},{threshold:.12,rootMargin:'0px 0px -7% 0px'});
+const entra=q=>$$(q).forEach(el=>{el.classList.add('nv');ip.observe(el)});
+entra('.rv>:not(#gal):not(#tlw):not([hidden]),#gal>button');
+
+/* Itinerario: el hilo de oro baja con el scroll y cada momento florece */
+const tl=$('#tl'),tlw=$('#tlw');let itKey='';
+const ICO=['iglesia','anillos','brindis','cena','pastel','marimba'];
+function renderIT(){const IT=(T2D.datos().itinerario||[]).filter(x=>x&&(x.hora||x.titulo)),k=JSON.stringify(IT);if(k===itKey)return;itKey=k;
+ tl.innerHTML=IT.map((x,i)=>`<li><img src="img/it-${ICO.includes(x.icono)?x.icono:'anillos'}.webp" alt="" width="300" height="300" loading="lazy"><div><time>${esc(x.hora||'')} ${esc(x.ampm||'')}</time><b class="ti">${esc(x.titulo||'')}</b><span class="dt">${esc(x.detalle||'')}</span></div>${flor([0,2,1][i%3],'50%','50%',{g:i*61})}</li>`).join('');entra('#tl>li');hilo();riega()}
+function hilo(){const b=tlw.getBoundingClientRect();tlw.style.setProperty('--y',Math.min(1,Math.max(0,(innerHeight*.72-b.top)/b.height)).toFixed(4))}
+let tk=false;addEventListener('scroll',()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{tk=false;hilo()})},{passive:true});addEventListener('resize',hilo);
+renderIT();T2D.on(renderIT);
+
+/* Contador, y etapas: antes, el día de la boda y después (prueba con #hoy o #despues) */
+let T=T2D.time();T2D.on(()=>{T=T2D.time()});
+function cd(){const s=Math.max(0,(T-Date.now())/1000|0);[['#cdD',s/86400|0],['#cdH',(s%86400)/3600|0],['#cdM',(s%3600)/60|0],['#cdS',s%60]].forEach(([q,v],i)=>{const e=$(q),t=i?String(v).padStart(2,'0'):String(v);if(e.textContent!==t)e.textContent=t})}
+const DAY=T2D.dayStart(),END=T2D.dayEnd();
+const PH=location.hash==='#hoy'?'hoy':location.hash==='#despues'?'despues':Date.now()>=END?'despues':Date.now()>=DAY?'hoy':'antes';
+if(PH==='antes'){cd();setInterval(()=>{cd();if(Date.now()>=DAY&&DAY>0&&T2D.dayStart()<=Date.now())location.reload()},1000)}
+else{['#tab','#cdF','#feC'].forEach(q=>$(q).style.display='none');$('a.cal').style.display='none';const w=$('#cdWhen'),pinta=()=>{$('#cdT').textContent=T2D.frase(PH==='hoy'?'hoyTitulo':'despuesTitulo');w.textContent=T2D.frase(PH==='hoy'?'hoyTexto':'despuesTexto')};w.hidden=false;pinta();T2D.on(pinta);
+ if(PH==='despues')$('a.cal').insertAdjacentHTML('afterend',`<a class="btn ll" href="${esc(T2D.datos().album||'')}" target="_blank" rel="noopener">Subir mis fotos</a>`)}
+
+/* Ventana emergente */
+const mdl=$('#mdl'),mdlB=$('#mdlB');let lastFocus=null;
+function openModal(html){lastFocus=document.activeElement;mdlB.innerHTML=html;mdl.classList.add('show');mdl.setAttribute('aria-hidden','false');document.documentElement.style.overflow='hidden';setTimeout(()=>{const f=mdlB.querySelector('input,textarea,button');(f||$('#mdlX')).focus()},350)}
+let fiesta=false;
+function closeModal(){if(fiesta){fiesta=false;setTimeout(()=>lluvia(40),350)}mdl.classList.remove('show');mdl.setAttribute('aria-hidden','true');document.documentElement.style.overflow='';if(lastFocus)lastFocus.focus()}
+$('#mdlX').addEventListener('click',closeModal);
+mdl.addEventListener('click',e=>{if(e.target===mdl)closeModal()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&mdl.classList.contains('show'))closeModal()});
+
+/* Galería: vista grande con flechas, teclado y deslizar */
+{const L=$('#luz'),im=L.querySelector('img'),F=[...document.querySelectorAll('#gal img')];let n=0,x0=null,vuelve;
+ const pon=k=>{n=(k+F.length)%F.length;im.src=F[n].getAttribute('src');im.alt=F[n].alt},cierra=()=>{L.classList.remove('show');L.setAttribute('aria-hidden','true');document.documentElement.style.overflow='';vuelve&&vuelve.focus({preventScroll:true})};
+ document.querySelectorAll('#gal button').forEach((b,k)=>b.addEventListener('click',()=>{vuelve=b;pon(k);L.classList.add('show');L.setAttribute('aria-hidden','false');document.documentElement.style.overflow='hidden';L.querySelector('.x').focus()}));
+ L.querySelector('.a').addEventListener('click',()=>pon(n-1));L.querySelector('.s2').addEventListener('click',()=>pon(n+1));L.querySelector('.x').addEventListener('click',cierra);
+ L.addEventListener('click',e=>{if(e.target===L)cierra()});L.addEventListener('pointerdown',e=>x0=e.clientX);L.addEventListener('pointerup',e=>{if(x0!==null&&Math.abs(e.clientX-x0)>40)pon(n+(e.clientX<x0?1:-1));x0=null});
+ addEventListener('keydown',e=>{if(!L.classList.contains('show'))return;if(e.key==='Escape')cierra();if(e.key==='ArrowLeft')pon(n-1);if(e.key==='ArrowRight')pon(n+1)})}
+
+/* Mesa de regalos: datos bancarios en ventana emergente */
+let BANK=T2D.datos().banco;T2D.on(d=>{BANK=d.banco});
+$('#openBank').addEventListener('click',()=>{openModal(`<h2 id="mdlT">Datos bancarios</h2><p>Gracias por tu cariño.</p><dl><dt>Banco</dt><dd>${esc(BANK.banco)}</dd><dt>Tipo</dt><dd>${esc(BANK.tipo)}</dd><dt>Cuenta</dt><dd>${esc(BANK.cuenta)}</dd><dt>Nombre</dt><dd>${esc(BANK.nombre)}</dd></dl><button class="btn ll" id="copy">Copiar número de cuenta</button>`);
+ $('#copy').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(BANK.cuenta);b.textContent='¡Copiado!'}catch(err){b.textContent='Cuenta: '+BANK.cuenta}setTimeout(()=>b.textContent='Copiar número de cuenta',2500)})});
+
+/* ===== Conexión con Firebase de Two Design (mismo admin y dashboard) ===== */
+const QS=new URLSearchParams(location.search);
+const id=QS.get('id');
+const EVENT_ID=QS.get('eventId')||(window.config&&window.config.event&&window.config.event.defaultEventId)||'elenaygabriel2027';
+/* Sin ?id= (vista de muestra) se usan estos invitados de ejemplo y nada se guarda en Firebase */
+const DEMO_GUESTS={1:{n:'Familia Pérez Morales',p:4},2:{n:'Lic. Carlos Méndez y Sra.',p:2},3:{n:'Paola Castillo',p:1},4:{n:'Familia Ramírez Ortiz',p:5},5:{n:'Javier y Alejandra',p:2}};
+const DEMO=!id;
+const G={id:id||'demo',n:DEMO_GUESTS[1].n,p:DEMO_GUESTS[1].p};
+const lug=n=>n==1?'lugar reservado':'lugares reservados';
+function paintGuest(){$('#gName').textContent=G.n;const gn=$('#gateName');if(gn)gn.textContent=G.n;$('#gPass').textContent=G.p;$('#gWord').textContent=lug(G.p);}
+paintGuest();
+const dbReady=new Promise(res=>{const t0=Date.now();(function w(){if(window.RSVPDatabase)return res(window.RSVPDatabase);if(Date.now()-t0>8000)return res(null);setTimeout(w,60)})()});
+const rsvpSec=$('#rsvp');
+function setStatus(r){if(!r){rsvpSec.classList.remove('answered','fue');return}
+ $('#stTxt').textContent=r.a=='si'?`¡Gracias! Confirmaste ${G.p} ${G.p==1?'lugar':'lugares'}. ${T2D.frase('nosVemos')}`:'Gracias por avisarnos. Te vamos a extrañar.';
+ rsvpSec.classList.add('answered');rsvpSec.classList.toggle('fue',r.a=='si');if(r.a=='si'){if(mdl.classList.contains('show'))fiesta=true}}
+/* invitado y confirmación previa */
+(async()=>{
+ if(DEMO){setStatus(store.get('rsvp-demo'));return}
+ const db=await dbReady;
+ if(!db){G.n='Invitado especial';G.p=1;paintGuest();return}
+ try{const g=await db.getInvitadoById(EVENT_ID,id);
+  if(g&&g.activo!==false){G.n=String(g.nombre||'Invitado especial');G.p=Math.max(1,Number(g.pases)||1)}else{G.n='Invitado especial';G.p=1}
+  paintGuest();
+  const c=await db.getConfirmationByGuestId(EVENT_ID,id);
+  if(c&&c.confirmado)setStatus({a:c.respuesta==='no'?'no':'si'})}
+ catch(e){console.warn('[Jardín Zafiro] No se pudo leer el invitado',e)}
+})();
+function rsvpModal(a){
+ const yes=a=='si';
+ openModal(`<h2 id="mdlT">${yes?'¡Qué alegría!':'Te vamos a extrañar'}</h2>
+ <div class="gname">${esc(G.n)}</div><p class="pass">${G.p} ${lug(G.p)}</p>
+ <form id="rf">${yes?'<div><label for="diet">Alergias o restricciones <i style="color:#6b5a34">(opcional)</i></label><input id="diet" maxlength="200" placeholder="Ej. sin mariscos"></div>':'<div><label for="msg">Un mensaje para los novios <i style="color:#6b5a34">(opcional)</i></label><textarea id="msg" rows="3" maxlength="280"></textarea></div>'}
+ <p class="ferr" id="ferr" role="alert" style="display:none;color:#8b1e1e;margin:4px 0 0"></p>
+ <div class="row"><button class="btn ll" type="submit" id="rsend">${yes?'Confirmar asistencia':'Confirmar que no asistiré'}</button></div></form>`);
+ $('#rf').addEventListener('submit',async e=>{e.preventDefault();
+  const btn=$('#rsend'),err=$('#ferr');btn.disabled=true;btn.textContent='Enviando…';err.style.display='none';
+  const extra=yes?{alergias:$('#diet').value.trim()}:{mensaje:$('#msg').value.trim()};
+  const done=()=>{mdlB.innerHTML=`<h2 id="mdlT">${yes?'¡Gracias!':'Gracias por avisarnos'}</h2><p>${yes?`Confirmaste ${G.p} ${G.p==1?'lugar':'lugares'}. ${esc(T2D.frase('nosVemos'))}`:esc(T2D.frase('graciasNo'))}</p><button class="btn" id="okClose">Cerrar</button>`;
+   $('#okClose').addEventListener('click',closeModal);$('#okClose').focus();setStatus({a})};
+  if(DEMO){store.set('rsvp-demo',{a,at:Date.now()});done();return}
+  const db=await dbReady;
+  const fail=msg=>{err.textContent=msg;err.style.display='block';btn.disabled=false;btn.textContent=yes?'Confirmar asistencia':'Confirmar que no asistiré'};
+  if(!db){fail('No pudimos conectar. Revisa tu internet e inténtalo de nuevo.');return}
+  const me=[{id:String(id),nombre:G.n,pasesAsignados:G.p}];
+  try{
+   await db.saveConfirmation(EVENT_ID,{id:String(id),nombre:G.n,pasesAsignados:G.p,respuesta:yes?'si':'no',cantidadConfirmada:yes?G.p:0,integrantesConfirmados:yes?me:[],integrantesDeclinados:yes?[]:me,fechaConfirmacion:Date.now(),...extra});
+   done()}
+  catch(x){if(x&&x.code==='RSVP_ALREADY_CONFIRMED'){mdlB.innerHTML=`<h2 id="mdlT">Ya confirmaste</h2><p>Esta invitación ya tiene una respuesta registrada. Si necesitas cambiarla, escríbele a los novios.</p><button class="btn" id="okClose">Cerrar</button>`;$('#okClose').addEventListener('click',closeModal);const c=x.existingData;setStatus({a:c&&c.respuesta==='no'?'no':'si'})}
+   else fail('No pudimos guardar tu respuesta. Inténtalo de nuevo en un momento.')}})}
+document.querySelectorAll('.yn .btn').forEach(b=>b.addEventListener('click',()=>rsvpModal(b.dataset.a)));
+/* Buenos deseos: en Firebase cuando hay invitado real; de ejemplo en la vista de muestra */
+const SEED=[{nombre:'Tía Carmen',mensaje:'Que su amor florezca cada año un poquito más. Los queremos mucho.'},{nombre:'Mateo, hermano de la novia',mensaje:'Gabriel, bienvenido a la familia. Cuídala siempre y ríanse mucho juntos.'},{nombre:'Abuelita Marta',mensaje:'Que Dios bendiga su hogar y nunca les falten flores en la mesa.'}];
+const wallEl=$('#wall'),dots=$('#dots');let WISHES=[],LOCAL=store.get('wishes-demo')||[],fresh=false,cur=0,cards=[];
+function place(){const n=cards.length;cards.forEach((c,i)=>{const o=(i-cur+n)%n;let t,op=1,z=n-o;
+  if(o===0)t='none';else if(o===1)t='translate(10px,8px) rotate(3.5deg) scale(.97)';else if(o===2)t='translate(-10px,14px) rotate(-3deg) scale(.94)';
+  else if(o===n-1&&n>3){t='translate(-125%,-10px) rotate(-14deg)';op=0;z=n+1}else{t='translate(0,18px) scale(.9)';op=0}
+  c.style.transform=t;c.style.opacity=op;c.style.zIndex=z;c.setAttribute('aria-hidden',o?'true':'false')});
+ [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===cur))}
+/* Cada deseo es una notita marfil con filo de oro y una flor */
+const notaD=(w,i)=>`<div class="wish"><div class="nota"><p>${esc(w.mensaje)}</p><span class="cap">${esc(w.nombre)}</span></div>${flor([0,2,1][i%3],'','',{ab:1,g:i*50}).replace('left:;top:;','')}</div>`;
+function wall(){const all=(DEMO?[...LOCAL,...SEED]:WISHES).slice(0,40);
+ if(!all.length){wallEl.innerHTML=notaD({mensaje:'Sé el primero en dejarnos tus buenos deseos.',nombre:'Tú'},0);dots.innerHTML='';cards=[];wallEl.style.setProperty('--wh','236px');return}
+ wallEl.innerHTML=all.map(notaD).join('');riega();
+ dots.innerHTML=all.map(()=>'<i></i>').join('');cards=[...wallEl.children];cur=0;fresh=false;
+ const h=Math.max(...cards.map(c=>c.offsetHeight));wallEl.style.setProperty('--wh',(h+18)+'px');place()}
+const step=d=>{if(cards.length<2)return;cur=(cur+d+cards.length)%cards.length;place()};
+$('#wPrev').addEventListener('click',()=>step(-1));$('#wNext').addEventListener('click',()=>step(1));
+let px=null;wallEl.addEventListener('pointerdown',e=>{px=e.clientX});
+wallEl.addEventListener('pointerup',e=>{if(px===null)return;const dx=e.clientX-px;px=null;step(Math.abs(dx)>30?(dx<0?1:-1):1)});
+const fitWall=()=>{if(cards.length){const h=Math.max(...cards.map(c=>c.offsetHeight));wallEl.style.setProperty('--wh',(h+18)+'px')}};
+addEventListener('resize',fitWall);if(document.fonts)document.fonts.ready.then(fitWall);
+wall();
+if(!DEMO)dbReady.then(db=>{if(db&&db.subscribeToWishes)db.subscribeToWishes(EVENT_ID,r=>{WISHES=(r||[]).filter(w=>w&&w.mensaje);wall()},e=>console.warn('[Jardín Zafiro] deseos',e))});
+$('#openWish').addEventListener('click',()=>{openModal(`<h2 id="mdlT">Tus deseos para los novios</h2><form id="wf"><div><label for="wn">Tu nombre</label><input id="wn" maxlength="40" placeholder="Ej. Tía Patty"></div><div><label for="wm">Tu mensaje</label><textarea id="wm" rows="3" maxlength="280" placeholder="Escribe tus buenos deseos…"></textarea></div><p id="werr" role="alert" style="display:none;color:#8b1e1e;margin:0"></p><div class="row"><button class="btn ll" type="submit" id="wsend">Enviar deseos</button></div></form>`);
+ const wn=$('#wn');if(!DEMO&&G.n!=='Invitado especial')wn.value=G.n;
+ $('#wf').addEventListener('submit',async e=>{e.preventDefault();const nombre=$('#wn').value.trim(),mensaje=$('#wm').value.trim();if(!nombre||!mensaje){(nombre?$('#wm'):$('#wn')).focus();return}
+  const btn=$('#wsend');btn.disabled=true;btn.textContent='Enviando…';
+  const ok=()=>{fresh=true;closeModal();$('#deseos').scrollIntoView({behavior:'smooth',block:'center'})};
+  if(DEMO){LOCAL.unshift({nombre,mensaje,timestamp:Date.now()});store.set('wishes-demo',LOCAL);wall();ok();return}
+  const db=await dbReady;
+  try{if(!db)throw new Error('sin conexión');await db.saveWish(EVENT_ID,{nombre,mensaje,timestamp:Date.now()});ok()}
+  catch(x){const er=$('#werr');er.textContent='No pudimos enviar tu deseo. Inténtalo de nuevo.';er.style.display='block';btn.disabled=false;btn.textContent='Enviar deseos'}})});
+
+
+
+function autoScroll(){
+ root.style.scrollBehavior='auto';
+ const max=()=>root.scrollHeight-innerHeight;
+ const stops=$$('main > section').map(x=>x.offsetTop-24).filter(v=>v>innerHeight*.6);
+ const sp=innerHeight*.13;let y=scrollY,last=performance.now(),pause=0,si=0,paused=false;
+ addEventListener('pointerdown',()=>{paused=!paused});
+ (function step(t){const dt=Math.min(.05,(t-last)/1000);last=t;
+  if(!paused){if(pause>0)pause-=dt;else{y+=sp*dt;if(si<stops.length&&y>=stops[si]){y=stops[si];pause=si===1?3.600:1.4;si++}}y=Math.min(y,max());scrollTo(0,y)}
+  if(y<max()-1)requestAnimationFrame(step)})(last)}
+if(VIDEO)setTimeout(autoScroll,9500);
+}
+</script>
+</body>
+</html>
